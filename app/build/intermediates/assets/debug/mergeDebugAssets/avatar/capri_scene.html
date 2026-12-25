@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent !important;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+  #gl-canvas, #fx-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: transparent;
+  }
+  #fx-canvas {
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="gl-canvas"></canvas>
+<canvas id="fx-canvas"></canvas>
+
+<script src="https://capri.local/three.min.js"></script>
+<script src="https://capri.local/GLTFLoader.js"></script>
+<script>
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const mode = params.get("mode") || "app"; // "app" | "overlay"
+
+  const glCanvas = document.getElementById("gl-canvas");
+  const fxCanvas = document.getElementById("fx-canvas");
+  const fxCtx = fxCanvas.getContext("2d");
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas: glCanvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: "high-performance"
+  });
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.05, 50);
+
+  // Cyberpunk neon rim lighting
+  const hemi = new THREE.HemisphereLight(0xd8f8ff, 0x240b24, 1.05);
+  scene.add(hemi);
+
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.0);
+  keyLight.position.set(0.4, 2.2, 2.8);
+  scene.add(keyLight);
+
+  const cyanRim = new THREE.PointLight(0x00f0ff, 2.4, 8);
+  cyanRim.position.set(-1.4, 1.35, 1.0);
+  scene.add(cyanRim);
+
+  const crimsonRim = new THREE.PointLight(0xff1e56, 2.2, 8);
+  crimsonRim.position.set(1.4, 1.25, 0.9);
+  scene.add(crimsonRim);
+
+  let capriRoot = null;
+  let morphMeshes = [];
+  let bones = {};     // normalized name -> THREE.Bone
+  let restQuat = {};  // normalized name -> rest THREE.Quaternion
+  let restPos = {};   // normalized name -> rest THREE.Vector3
+  let basePos = new THREE.Vector3();
+
+  let currentState = "IDLE";      // IDLE | LISTENING | THINKING | EXECUTING_TOOL | SPEAKING | ERROR
+  let currentAction = "FLOAT";    // FLOAT | SIT | WALK_LEFT | WALK_RIGHT | WAVE
+  let targetEnergy = 0;
+  let smoothEnergy = 0;
+  let glitchBurst = 0;
+  let userYawOffset = 0;
+  let isDragging = false;
+  let lastTouchX = 0;
+
+  let nextBlinkAt = 1.6;
+  let blinkPhase = 0;
+  let isWink = false;
+  let nextGazeAt = 2.2;
+  let targetGazeX = 0;
+  let targetGazeY = 0;
+  let curGazeX = 0;
+  let curGazeY = 0;
+  let nextMicroGlitchAt = 2.6;
+
+  // In-app mode cycles through playful idle poses on its own too!
+  let nextAppPoseSwitch = 7.0;
+
+  const axisX = new THREE.Vector3(1, 0, 0);
+  const axisY = new THREE.Vector3(0, 1, 0);
+  const axisZ = new THREE.Vector3(0, 0, 1);
+  const targetQ = new THREE.Quaternion();
+  const qStep = new THREE.Quaternion();
+
+  function normName(name) {
+    return (name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  }
+
+  function resize() {
+    const w = Math.max(window.innerWidth, 1);
+    const h = Math.max(window.innerHeight, 1);
+    const dpr = Math.min(window.devicePixelRatio || 1, mode === "overlay" ? 1.75 : 2.0);
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    fxCanvas.width = Math.floor(w * dpr);
+    fxCanvas.height = Math.floor(h * dpr);
+    fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  if (mode === "app") {
+    glCanvas.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      lastTouchX = e.clientX;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastTouchX;
+      lastTouchX = e.clientX;
+      userYawOffset = Math.max(-1.6, Math.min(1.6, userYawOffset + dx * 0.012));
+    });
+    window.addEventListener("pointerup", () => { isDragging = false; });
+    window.addEventListener("pointercancel", () => { isDragging = false; });
+  }
+
+  // Smooth quaternion SLERP toward restQuat * Rx * Ry * Rz
+  function slerpBone(key, rx, ry, rz, lerpAlpha) {
+    const b = bones[key];
+    const rq = restQuat[key];
+    if (!b || !rq) return;
+    targetQ.copy(rq);
+    if (rx) {
+      qStep.setFromAxisAngle(axisX, rx);
+      targetQ.multiply(qStep);
+    }
+    if (ry) {
+      qStep.setFromAxisAngle(axisY, ry);
+      targetQ.multiply(qStep);
+    }
+    if (rz) {
+      qStep.setFromAxisAngle(axisZ, rz);
+      targetQ.multiply(qStep);
+    }
+    b.quaternion.slerp(targetQ, lerpAlpha);
+  }
+
+  function setMorph(name, value) {
+    const clamped = Math.max(0, Math.min(1, value));
+    for (let i = 0; i < morphMeshes.length; i++) {
+      const m = morphMeshes[i];
+      const idx = m.morphTargetDictionary ? m.morphTargetDictionary[name] : undefined;
+      if (idx !== undefined) {
+        m.morphTargetInfluences[idx] = clamped;
+      }
+    }
+  }
+
+  function resetAllMorphs() {
+    for (let i = 0; i < morphMeshes.length; i++) {
+      const inf = morphMeshes[i].morphTargetInfluences;
+      if (!inf) continue;
+      for (let j = 0; j < inf.length; j++) inf[j] = 0;
+    }
+  }
+
+  function registerBone(bone) {
+    if (!bone || !bone.name) return;
+    const key = normName(bone.name);
+    if (!bones[key]) {
+      bones[key] = bone;
+      restQuat[key] = bone.quaternion.clone();
+      restPos[key] = bone.position.clone();
+    }
+  }
+
+  function loadCapri() {
+    const loader = new THREE.GLTFLoader();
+    loader.load(
+      "https://capri.local/capri.glb",
+      (gltf) => {
+        capriRoot = gltf.scene;
+        scene.add(capriRoot);
+
+        capriRoot.traverse((obj) => {
+          if (obj.isMesh) {
+            obj.frustumCulled = false;
+            if (obj.morphTargetDictionary && obj.morphTargetInfluences) {
+              morphMeshes.push(obj);
+            }
+            if (obj.isSkinnedMesh && obj.skeleton && obj.skeleton.bones) {
+              obj.skeleton.bones.forEach(registerBone);
+            }
+            if (obj.material) {
+              const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+              mats.forEach((mat) => {
+                if (mat.emissive && mat.emissiveIntensity !== undefined) {
+                  mat.emissiveIntensity = mat.name && mat.name.toLowerCase().includes("head") ? 0.50 : 0.80;
+                }
+              });
+            }
+          }
+          if (obj.isBone || obj.type === "Bone") {
+            registerBone(obj);
+          }
+        });
+
+        capriRoot.position.set(0, 0, 0);
+        basePos.copy(capriRoot.position);
+
+        if (mode === "overlay") {
+          camera.position.set(0, 0.94, 3.60);
+          camera.lookAt(0, 0.90, 0);
+        } else {
+          camera.position.set(0, 0.95, 3.30);
+          camera.lookAt(0, 0.92, 0);
+        }
+
+        glitchBurst = 0.85;
+      },
+      undefined,
+      (err) => {
+        console.error("Failed to load capri.glb", err);
+      }
+    );
+  }
+
+  window.setCapriState = function(state, energy) {
+    if (state && state !== currentState) {
+      if (state === "LISTENING" || state === "SPEAKING" || state === "EXECUTING_TOOL") {
+        glitchBurst = Math.max(glitchBurst, 0.8);
+      }
+      currentState = state;
+    }
+    if (typeof energy === "number" && !isNaN(energy)) {
+      targetEnergy = Math.max(0, Math.min(1, energy));
+    }
+  };
+
+  window.setCapriAction = function(action) {
+    if (action && typeof action === "string") {
+      currentAction = action;
+    }
+  };
+
+  window.triggerGlitch = function(intensity) {
+    glitchBurst = Math.max(glitchBurst, Math.min(1.4, intensity || 1.0));
+  };
+
+  function drawSilhouetteGlitchFx(t, glitchAmt) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    fxCtx.clearRect(0, 0, w, h);
+    if (glitchAmt < 0.24) return;
+
+    const bars = Math.floor(2 + glitchAmt * 5);
+    for (let i = 0; i < bars; i++) {
+      const y = h * (0.14 + Math.random() * 0.72);
+      const bh = 1.5 + Math.random() * (3.5 * glitchAmt);
+      const bw = w * (0.18 + Math.random() * 0.36);
+      const bx = w * 0.5 - bw * 0.5 + (Math.random() - 0.5) * w * 0.22;
+      const colors = [
+        "rgba(0, 240, 255, 0.65)",
+        "rgba(255, 30, 86, 0.68)",
+        "rgba(252, 238, 10, 0.55)"
+      ];
+      fxCtx.fillStyle = colors[i % colors.length];
+      fxCtx.fillRect(bx, y, bw, bh);
+    }
+  }
+
+  const clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const dt = Math.min(clock.getDelta(), 0.05);
+    const t = clock.elapsedTime;
+    const blend = Math.min(1, dt * 7.5); // smooth 60fps pose transitions
+
+    smoothEnergy += (targetEnergy - smoothEnergy) * Math.min(1, dt * 18);
+    if (currentState !== "SPEAKING" && currentState !== "LISTENING") {
+      targetEnergy *= 0.88;
+    }
+
+    // In-app mode also cycles playfully between FLOAT, SIT, and WAVE when idle
+    if (mode === "app" && currentState === "IDLE" && t > nextAppPoseSwitch) {
+      const pool = ["FLOAT", "SIT", "WAVE", "FLOAT"];
+      currentAction = pool[Math.floor(Math.random() * pool.length)];
+      nextAppPoseSwitch = t + (currentAction === "WAVE" ? 3.2 : 7.5 + Math.random() * 5.0);
+    }
+
+    if (t > nextMicroGlitchAt) {
+      glitchBurst = Math.max(glitchBurst, currentState === "IDLE" ? 0.35 : 0.65);
+      nextMicroGlitchAt = t + (currentState === "IDLE" ? (3.5 + Math.random() * 4.5) : (1.3 + Math.random() * 2.0));
+    }
+    glitchBurst = Math.max(0, glitchBurst - dt * 2.4);
+
+    const activeGlitch = glitchBurst +
+      (currentState === "THINKING" || currentState === "EXECUTING_TOOL" ? 0.25 : 0) +
+      (currentState === "ERROR" ? 0.5 : 0);
+
+    cyanRim.intensity = 2.2 + smoothEnergy * 1.8 + activeGlitch * 1.4;
+    crimsonRim.intensity = (currentState === "THINKING" || currentState === "ERROR" ? 3.2 : 2.0) + activeGlitch * 2.0;
+
+    if (capriRoot) {
+      if (!isDragging) {
+        userYawOffset *= Math.pow(0.28, dt);
+      }
+
+      // Effective pose: active assistant state overrides idle roam action
+      const pose =
+        currentState === "SPEAKING" ? "SPEAK" :
+        currentState === "LISTENING" ? "LISTEN" :
+        (currentState === "THINKING" || currentState === "EXECUTING_TOOL") ? "HACK" :
+        currentAction; // FLOAT | SIT | WALK_LEFT | WALK_RIGHT | WAVE
+
+      // Root hover, drop when sitting, and facing yaw
+      const targetRootY = pose === "SIT"
+        ? -0.22 + Math.sin(t * 2.2) * 0.015
+        : (pose === "WALK_LEFT" || pose === "WALK_RIGHT")
+          ? Math.abs(Math.sin(t * 6.5)) * 0.045
+          : Math.sin(t * 2.1) * 0.045;
+
+      const targetRootYaw =
+        pose === "WALK_LEFT" ? -0.58 :
+        pose === "WALK_RIGHT" ? 0.58 :
+        Math.sin(t * 0.85) * 0.14 + userYawOffset + (pose === "SPEAK" ? Math.sin(t * 3.8) * (0.06 + smoothEnergy * 0.07) : 0);
+
+      const gJitterX = activeGlitch > 0.28 ? (Math.random() - 0.5) * 0.07 * activeGlitch : 0;
+      const gJitterY = activeGlitch > 0.35 ? (Math.random() - 0.5) * 0.03 * activeGlitch : 0;
+
+      capriRoot.position.x += (basePos.x + gJitterX - capriRoot.position.x) * Math.min(1, dt * 14);
+      capriRoot.position.y += (basePos.y + targetRootY + gJitterY - capriRoot.position.y) * Math.min(1, dt * 8);
+      capriRoot.rotation.y += (targetRootYaw - capriRoot.rotation.y) * Math.min(1, dt * 7);
+      capriRoot.rotation.z += ((pose === "WALK_LEFT" ? 0.08 : pose === "WALK_RIGHT" ? -0.08 : Math.sin(t * 1.2) * 0.035) - capriRoot.rotation.z) * Math.min(1, dt * 6);
+
+      // === FULL SKELETON POSE CONTROLLER (verified joint axes!) ===
+      // UpperArm L: +X lowers arm down; -X raises arm up. LowerArm L: +Z bends forward.
+      // UpperArm R: -X lowers arm down; +X raises arm up. LowerArm R: +Z bends forward.
+      // Thigh L/R: -Z swings leg forward (sitting!); +Z swings leg back.
+      // Calf L/R:  +Z bends knee backward/down!
+
+      if (pose === "SIT") {
+        // Sitting playfully on the edge of the screen, swinging feet!
+        const footSwing = Math.sin(t * 3.2) * 0.26;
+        slerpBone("pelvis", -0.10, 0, 0, blend);
+        slerpBone("spine1", 0.08, 0, 0, blend);
+        slerpBone("chest", Math.sin(t * 2.2) * 0.04, Math.sin(t * 1.1) * 0.06, 0, blend);
+
+        // Legs bent ~80deg forward, knees bent down, feet swinging playfully!
+        slerpBone("thighl", -0.08, 0, -1.36, blend);
+        slerpBone("calfl", 0, 0, 1.38 + footSwing, blend);
+        slerpBone("thighr", 0.08, 0, -1.36, blend);
+        slerpBone("calfr", 0, 0, 1.38 - footSwing, blend);
+
+        // Hands resting casually by hips/knees
+        slerpBone("upperarml", 1.12, 0.05, 0.25, blend);
+        slerpBone("lowerarml", 0, 0, 0.55 + Math.sin(t * 2.0) * 0.06, blend);
+        slerpBone("upperarmr", -1.12, -0.05, 0.25, blend);
+        slerpBone("lowerarmr", 0, 0, 0.55 - Math.sin(t * 2.0) * 0.06, blend);
+      } else if (pose === "WALK_LEFT" || pose === "WALK_RIGHT") {
+        // Energetic floating/striding walk across the phone screen!
+        const stride = Math.sin(t * 6.5);
+        slerpBone("pelvis", 0.08, stride * 0.12, 0, blend);
+        slerpBone("spine1", 0.06, -stride * 0.10, 0, blend);
+        slerpBone("chest", 0.04, -stride * 0.08, 0, blend);
+
+        // Alternating legs
+        slerpBone("thighl", 0, 0, -0.35 - stride * 0.42, blend);
+        slerpBone("calfl", 0, 0, 0.35 + Math.max(0, stride) * 0.55, blend);
+        slerpBone("thighr", 0, 0, -0.35 + stride * 0.42, blend);
+        slerpBone("calfr", 0, 0, 0.35 + Math.max(0, -stride) * 0.55, blend);
+
+        // Opposite swinging arms
+        slerpBone("upperarml", 1.10, 0, 0.18 + stride * 0.38, blend);
+        slerpBone("lowerarml", 0, 0, 0.48 + Math.max(0, stride) * 0.25, blend);
+        slerpBone("upperarmr", -1.10, 0, 0.18 - stride * 0.38, blend);
+        slerpBone("lowerarmr", 0, 0, 0.48 + Math.max(0, -stride) * 0.25, blend);
+      } else if (pose === "WAVE") {
+        // Playful enthusiastic Cyberpunk wave with right hand!
+        const wave = Math.sin(t * 9.0) * 0.35;
+        slerpBone("pelvis", 0, 0.08, -0.05, blend);
+        slerpBone("spine1", 0, 0, 0.06, blend);
+        slerpBone("chest", Math.sin(t * 2.4) * 0.04, 0, 0.06, blend);
+
+        // Left arm relaxed on hip, Right arm raised high waving!
+        slerpBone("upperarml", 1.15, 0, 0.18, blend);
+        slerpBone("lowerarml", 0, 0, 0.52, blend);
+        slerpBone("upperarmr", 0.65 + wave * 0.25, 0.20, 0.25, blend);
+        slerpBone("lowerarmr", wave * 0.65, 0, 0.65, blend);
+
+        // Playful floating stance
+        slerpBone("thighl", -0.05, 0, -0.10, blend);
+        slerpBone("calfl", 0, 0, 0.20, blend);
+        slerpBone("thighr", 0.06, 0, -0.32, blend);
+        slerpBone("calfr", 0, 0, 0.62, blend);
+      } else if (pose === "SPEAK") {
+        // Expressive animated talking gestures driven by real Fish Audio energy!
+        const g = 0.25 + smoothEnergy * 0.65;
+        const alt = Math.sin(t * 5.2);
+        slerpBone("pelvis", 0, Math.sin(t * 2.2) * 0.06, 0, blend);
+        slerpBone("spine1", Math.sin(t * 3.0) * 0.04, 0, 0, blend);
+        slerpBone("chest", Math.sin(t * 2.8) * 0.05, alt * 0.08, 0, blend);
+
+        slerpBone("upperarml", 1.05 - g * 0.45 + alt * 0.14, 0.12, 0.30 + g * 0.25, blend);
+        slerpBone("lowerarml", 0, 0, 0.65 + g * 0.55 + alt * 0.18, blend);
+        slerpBone("upperarmr", -1.05 + g * 0.50 - alt * 0.14, -0.12, 0.30 + g * 0.25, blend);
+        slerpBone("lowerarmr", 0, 0, 0.65 + g * 0.55 - alt * 0.18, blend);
+
+        slerpBone("thighl", -0.04, 0, -0.10 + Math.sin(t * 2.0) * 0.05, blend);
+        slerpBone("calfl", 0, 0, 0.20, blend);
+        slerpBone("thighr", 0.05, 0, -0.28 + Math.cos(t * 2.0) * 0.05, blend);
+        slerpBone("calfr", 0, 0, 0.55, blend);
+      } else if (pose === "HACK") {
+        // Netrunner hacking/typing rapidly in mid-air!
+        const tapL = Math.sin(t * 16.0) * 0.18;
+        const tapR = Math.cos(t * 17.5) * 0.18;
+        slerpBone("pelvis", 0.06, 0, 0, blend);
+        slerpBone("spine1", 0.08, 0, 0, blend);
+        slerpBone("chest", 0.08, 0, 0, blend);
+
+        slerpBone("upperarml", 0.72, 0.25, 0.55, blend);
+        slerpBone("lowerarml", 0, 0, 1.05 + tapL, blend);
+        slerpBone("upperarmr", -0.72, -0.25, 0.55, blend);
+        slerpBone("lowerarmr", 0, 0, 1.05 + tapR, blend);
+
+        slerpBone("thighl", -0.04, 0, -0.18, blend);
+        slerpBone("calfl", 0, 0, 0.35, blend);
+        slerpBone("thighr", 0.04, 0, -0.35, blend);
+        slerpBone("calfr", 0, 0, 0.68, blend);
+      } else if (pose === "LISTEN") {
+        // Curious attentive listening pose (hands near chest, leaning slightly forward)
+        slerpBone("pelvis", 0.05, 0, 0, blend);
+        slerpBone("spine1", 0.05, 0, 0, blend);
+        slerpBone("chest", 0.04, 0, 0.05, blend);
+
+        slerpBone("upperarml", 1.05, 0.15, 0.28, blend);
+        slerpBone("lowerarml", 0, 0, 0.78 + Math.sin(t * 3.0) * 0.06, blend);
+        slerpBone("upperarmr", -0.95, -0.15, 0.34, blend);
+        slerpBone("lowerarmr", 0, 0, 0.92 + Math.cos(t * 3.0) * 0.06, blend);
+
+        slerpBone("thighl", -0.04, 0, -0.12, blend);
+        slerpBone("calfl", 0, 0, 0.24, blend);
+        slerpBone("thighr", 0.05, 0, -0.28, blend);
+        slerpBone("calfr", 0, 0, 0.52, blend);
+      } else {
+        // FLOAT (Relaxed charismatic zero-G levitating idle!)
+        const sway = Math.sin(t * 1.8) * 0.09;
+        slerpBone("pelvis", 0, Math.sin(t * 1.1) * 0.06, Math.sin(t * 0.9) * 0.04, blend);
+        slerpBone("spine1", Math.sin(t * 2.0) * 0.03, 0, 0, blend);
+        slerpBone("chest", Math.sin(t * 2.2) * 0.04, Math.sin(t * 1.1) * 0.05, 0, blend);
+
+        // Relaxed arms naturally down at sides with soft sway!
+        slerpBone("upperarml", 1.18 + sway, 0.08, 0.16, blend);
+        slerpBone("lowerarml", 0, 0, 0.42 + Math.sin(t * 2.1) * 0.08, blend);
+        slerpBone("upperarmr", -1.18 - sway, -0.08, 0.16, blend);
+        slerpBone("lowerarmr", 0, 0, 0.46 + Math.cos(t * 2.1) * 0.08, blend);
+
+        // Zero-G hovering legs (one knee playfully bent!)
+        slerpBone("thighl", -0.05, 0, -0.10 + Math.sin(t * 1.6) * 0.05, blend);
+        slerpBone("calfl", 0, 0, 0.22 + Math.sin(t * 1.6 + 0.5) * 0.06, blend);
+        slerpBone("thighr", 0.06, 0, -0.34 + Math.cos(t * 1.6) * 0.06, blend);
+        slerpBone("calfr", 0, 0, 0.64 + Math.cos(t * 1.6 + 0.5) * 0.07, blend);
+      }
+
+      // Expressive Head Animation
+      let headPitch = Math.sin(t * 1.4) * 0.05;
+      let headYaw = Math.sin(t * 0.75) * 0.10;
+      let headRoll = Math.sin(t * 1.15) * 0.07;
+
+      if (pose === "LISTEN") {
+        headRoll += 0.18;
+        headPitch -= 0.06;
+      } else if (pose === "SPEAK") {
+        headPitch += Math.sin(t * 7.2) * (0.05 + smoothEnergy * 0.09);
+        headRoll += Math.cos(t * 3.0) * 0.09;
+      } else if (pose === "HACK") {
+        headPitch += 0.12;
+        headYaw += Math.sin(t * 4.5) * 0.18;
+      } else if (pose === "SIT") {
+        headRoll += Math.sin(t * 1.8) * 0.10;
+        headYaw += Math.sin(t * 1.1) * 0.14;
+      } else if (pose === "WAVE") {
+        headRoll -= 0.14;
+      }
+      slerpBone("head", headPitch, headYaw, headRoll, blend);
+
+      // Blinking & cheeky wink
+      if (t > nextBlinkAt) {
+        blinkPhase = 1.0;
+        isWink = (pose === "FLOAT" || pose === "SIT" || pose === "WAVE") && Math.random() < 0.28;
+        nextBlinkAt = t + 2.2 + Math.random() * 2.8;
+      }
+      if (blinkPhase > 0) {
+        blinkPhase = Math.max(0, blinkPhase - dt * 6.5);
+      }
+      const blinkWeight = Math.sin(blinkPhase * Math.PI);
+
+      // Eye tracking gaze
+      if (t > nextGazeAt) {
+        if (pose === "LISTEN" || pose === "SPEAK" || pose === "WAVE") {
+          targetGazeX = (Math.random() - 0.5) * 0.25;
+          targetGazeY = (Math.random() - 0.5) * 0.15;
+        } else if (pose === "HACK") {
+          targetGazeX = (Math.random() < 0.5 ? -0.65 : 0.65);
+          targetGazeY = -0.35;
+        } else {
+          targetGazeX = (Math.random() - 0.5) * 0.75;
+          targetGazeY = (Math.random() - 0.5) * 0.35;
+        }
+        nextGazeAt = t + 1.4 + Math.random() * 2.2;
+      }
+      curGazeX += (targetGazeX - curGazeX) * Math.min(1, dt * 6);
+      curGazeY += (targetGazeY - curGazeY) * Math.min(1, dt * 6);
+
+      // Facial Morph Targets + Real 3D Lip-Sync
+      resetAllMorphs();
+
+      if (isWink) setMorph("Eyelids Closed Left", blinkWeight);
+      else setMorph("Eyelids Closed", blinkWeight);
+
+      if (curGazeX > 0) setMorph("Pupils Right", curGazeX);
+      else setMorph("Pupils Left", -curGazeX);
+      if (curGazeY > 0) setMorph("Pupils Up", curGazeY);
+      else setMorph("Pupils Down", -curGazeY);
+
+      if (activeGlitch > 0.55) {
+        setMorph("Pupils Shrink", Math.min(0.65, activeGlitch * 0.6));
+      }
+
+      if (pose === "SPEAK") {
+        const mouthOpen = Math.min(1, smoothEnergy * 1.15);
+        setMorph("Mouth Happy Open", mouthOpen * 0.78);
+        setMorph("Mouth Pshyco Open", mouthOpen * 0.36);
+        if (mouthOpen > 0.72) setMorph("Mouth Yell", (mouthOpen - 0.72) * 1.8);
+        if (mouthOpen < 0.18) setMorph("Mouth Smile Closed", 0.55);
+      } else if (pose === "WAVE") {
+        setMorph("Mouth Happy Open", 0.75);
+        setMorph("Eyelids Wide", 0.25);
+      } else if (pose === "LISTEN") {
+        setMorph("Eyelids Wide", 0.45);
+        setMorph("Mouth Smile Closed", 0.52);
+        setMorph("Pupils Enlarge", 0.30);
+      } else if (pose === "HACK") {
+        setMorph("Mouth Pshyco Closed", 0.65);
+        setMorph("Mouth Confused Closed", 0.25);
+      } else if (currentState === "ERROR") {
+        setMorph("Mouth Confused Open", 0.6);
+        setMorph("Pupils Shrink", 0.5);
+      } else {
+        setMorph("Mouth Smile Closed", 0.55);
+        setMorph("Mouth Pshyco Closed", 0.30 + Math.sin(t * 0.8) * 0.12);
+      }
+    }
+
+    renderer.render(scene, camera);
+    drawSilhouetteGlitchFx(t, activeGlitch);
+  }
+
+  loadCapri();
+  animate();
+})();
+</script>
+</body>
+</html>

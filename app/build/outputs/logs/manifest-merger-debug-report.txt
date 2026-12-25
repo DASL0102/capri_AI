@@ -1,0 +1,467 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:2:1-82:12
+INJECTED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:2:1-82:12
+INJECTED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:2:1-82:12
+INJECTED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:2:1-82:12
+MERGED from [androidx.activity:activity:1.10.1] /home/dazai/.gradle/caches/8.13/transforms/7cec81fdfd6c7344e886d492dff0f4fc/transformed/activity-1.10.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /home/dazai/.gradle/caches/8.13/transforms/109e6714447c87e3251667ccc2b9cf8a/transformed/savedstate-ktx-1.2.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate:1.2.1] /home/dazai/.gradle/caches/8.13/transforms/22aae68c5c5c0c4ef912459bd98ab91d/transformed/savedstate-1.2.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.material3:material3-android:1.3.2] /home/dazai/.gradle/caches/8.13/transforms/4d6549d50b22d17deae237e1c88871f7/transformed/material3-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.animation:animation-core-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/1f6500e714690fc6001ae556702d7415/transformed/animation-core-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-ripple-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/24ea969d06771a34b868e103026d9ad6/transformed/material-ripple/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/02e05172beb2ee5161727b913eed65f8/transformed/animation/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/eeb2f8766bc85733511a36ba10dc5492/transformed/foundation-layout-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/69f5ef802147556e223e3c3d88ce77c5/transformed/foundation-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-unit-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/c1b5f37d08b98c3a620f0f19f0885940/transformed/ui-unit-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-geometry-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/404138272480faf5dfc28a8634aa4044/transformed/ui-geometry/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-util-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/10d8d486b6f72996c5bf287d0b2dc00b/transformed/ui-util-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-text-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/2c3a644c850f8f58fdaeea28f42d0acb/transformed/ui-text-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/c6456c6e0aa2cae5f2121ed71bd109bc/transformed/ui-tooling-preview/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.ui:ui-graphics-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/b5c3e231dccd197fff8979dd6f51fb35/transformed/ui-graphics-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.autofill:autofill:1.0.0] /home/dazai/.gradle/caches/8.13/transforms/04eb820fe379d34b37d11675ab4b9dbd/transformed/autofill-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.graphics:graphics-path:1.0.1] /home/dazai/.gradle/caches/8.13/transforms/e3962b8eadc55ce5c0bdb60d2a644ce9/transformed/graphics-path-1.0.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/fab38e541342bb90cca1ac24f5ebb3f7/transformed/emoji2-1.4.0/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.core:core:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/cab264a2f0371ed591aec8358f684357/transformed/core-1.16.0/AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/82285ffb7aa653b5da0cb609798e0ac5/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/b00de5a1e0b86c1533c95cb705173ee1/transformed/lifecycle-runtime-compose-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/0bf9173c4c9bc41f98fe13f9be6a0eb8/transformed/lifecycle-livedata-core-2.8.7/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/f6349bcdf422556bc5cdb271f420d1cd/transformed/lifecycle-runtime-ktx-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/1dafbc19c02e240ab136fa01fa64bb82/transformed/lifecycle-runtime-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/b6ee048ae661d7fd5fc5edcfaeafc8a2/transformed/lifecycle-viewmodel-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/5658329125dfd3f3a8a8a2e2f25707f1/transformed/lifecycle-viewmodel-savedstate-2.8.7/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/80140230cd72275cb975b62d49895988/transformed/lifecycle-viewmodel-ktx-2.8.7/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/1bc5f19f02fe9663886eb9bfaddb56ce/transformed/lifecycle-viewmodel-compose-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.8] /home/dazai/.gradle/caches/8.13/transforms/b9c3a9495831f31e69c34eaf775974c8/transformed/material-icons-extended-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.8] /home/dazai/.gradle/caches/8.13/transforms/68f3846756baeb18ab36694d70f4df72/transformed/material-icons-core-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/9e0b290df347fbdb78e83bd721ab27a1/transformed/ui-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-ktx:1.10.1] /home/dazai/.gradle/caches/8.13/transforms/8ce866a42e4c13164f7378892a1bae3a/transformed/activity-ktx-1.10.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-compose:1.10.1] /home/dazai/.gradle/caches/8.13/transforms/85dfc877856591e24362e9cb03be7e6b/transformed/activity-compose-1.10.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/dazai/.gradle/caches/8.13/transforms/a46b45956efc04ef772c22b82dbf8e1b/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.core:core-ktx:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/364212b57c14ad1d1ffc063b7d64e8d5/transformed/core-ktx-1.16.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/66b35b0e89bd05fe9f5159c884cea259/transformed/runtime-saveable-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/9bb7c4ab5119aaf934288a7490d0cd28/transformed/runtime-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /home/dazai/.gradle/caches/8.13/transforms/3395f62f04186d3ede679295020966be/transformed/annotation-experimental-1.4.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core-viewtree:1.0.0] /home/dazai/.gradle/caches/8.13/transforms/b6c08e21765d4857f7f056c212979f4b/transformed/core-viewtree-1.0.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/dazai/.gradle/caches/8.13/transforms/43ede470b6c5728f76f3c5119138e3cf/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/dazai/.gradle/caches/8.13/transforms/6cc07774d9aaa9ac0f9270f76ad1d894/transformed/interpolator-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/dazai/.gradle/caches/8.13/transforms/fbf73e8971d96fbc7e140e3a1f4c52a4/transformed/startup-runtime-1.1.1/AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.2.0] /home/dazai/.gradle/caches/8.13/transforms/5c3e8ba51954fd74efa9df4394d4f67c/transformed/tracing-1.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/dazai/.gradle/caches/8.13/transforms/ad896f957a0b1e9b697f217d799a2d23/transformed/core-runtime-2.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [com.alphacephei:vosk-android:0.3.75] /home/dazai/.gradle/caches/8.13/transforms/5f9691d69a7d918316ccca4957a84772/transformed/vosk-android-0.3.75/AndroidManifest.xml:2:1-7:12
+MERGED from [net.java.dev.jna:jna:5.18.1] /home/dazai/.gradle/caches/8.13/transforms/53364bd76df9232d15c0b3608419f3c5/transformed/jna-5.18.1/AndroidManifest.xml:2:1-8:12
+	package
+		INJECTED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml
+	android:versionCode
+		INJECTED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:2:11-69
+uses-permission#android.permission.INTERNET
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:4:5-67
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:4:22-64
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:5:5-79
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:5:22-76
+uses-permission#android.permission.RECORD_AUDIO
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:6:5-71
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:6:22-68
+uses-permission#android.permission.CALL_PHONE
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:7:5-69
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:7:22-66
+uses-permission#android.permission.SEND_SMS
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:8:5-67
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:8:22-64
+uses-permission#android.permission.READ_CONTACTS
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:9:5-72
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:9:22-69
+uses-permission#android.permission.ACCESS_FINE_LOCATION
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:10:5-79
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:10:22-76
+uses-permission#android.permission.ACCESS_COARSE_LOCATION
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:11:5-81
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:11:22-78
+uses-permission#android.permission.SYSTEM_ALERT_WINDOW
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:12:5-78
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:12:22-75
+uses-permission#android.permission.WRITE_SETTINGS
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:13:5-73
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:13:22-70
+uses-permission#android.permission.BLUETOOTH
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:14:5-95
+	android:maxSdkVersion
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:14:66-92
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:14:22-65
+uses-permission#android.permission.BLUETOOTH_ADMIN
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:15:5-101
+	android:maxSdkVersion
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:15:72-98
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:15:22-71
+uses-permission#android.permission.BLUETOOTH_CONNECT
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:16:5-76
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:16:22-73
+uses-permission#android.permission.ACCESS_NOTIFICATION_POLICY
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:17:5-85
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:17:22-82
+uses-permission#android.permission.FOREGROUND_SERVICE
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:18:5-77
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:18:22-74
+uses-permission#android.permission.FOREGROUND_SERVICE_MICROPHONE
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:19:5-88
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:19:22-85
+uses-permission#android.permission.POST_NOTIFICATIONS
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:20:5-77
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:20:22-74
+uses-permission#com.android.alarm.permission.SET_ALARM
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:21:5-78
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:21:22-75
+uses-feature#android.hardware.telephony
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:23:5-88
+	android:required
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:23:61-85
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:23:19-60
+uses-feature#android.hardware.camera.flash
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:24:5-91
+	android:required
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:24:64-88
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:24:19-63
+uses-feature#android.hardware.microphone
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:25:5-89
+	android:required
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:25:62-86
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:25:19-61
+uses-feature#android.hardware.location.gps
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:26:5-91
+	android:required
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:26:64-88
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:26:19-63
+queries
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:28:5-49:15
+intent#action:name:android.speech.RecognitionService
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:29:9-31:18
+action#android.speech.RecognitionService
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:30:13-72
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:30:21-69
+intent#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:32:9-35:18
+action#android.intent.action.MAIN
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:33:13-65
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:33:21-62
+category#android.intent.category.LAUNCHER
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:34:13-73
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:34:23-70
+intent#action:name:android.intent.action.VIEW+data:scheme:https
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:36:9-39:18
+action#android.intent.action.VIEW
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:37:13-65
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:37:21-62
+data
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:38:13-44
+	android:scheme
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:38:19-41
+intent#action:name:android.intent.action.DIAL
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:40:9-42:18
+action#android.intent.action.DIAL
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:41:13-65
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:41:21-62
+intent#action:name:android.intent.action.SENDTO+data:scheme:smsto
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:43:9-46:18
+action#android.intent.action.SENDTO
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:44:13-67
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:44:21-64
+package#com.whatsapp
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:47:9-48
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:47:18-45
+package#com.whatsapp.w4b
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:48:9-52
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:48:18-49
+application
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:51:5-81:19
+INJECTED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:51:5-81:19
+MERGED from [androidx.emoji2:emoji2:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/fab38e541342bb90cca1ac24f5ebb3f7/transformed/emoji2-1.4.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/fab38e541342bb90cca1ac24f5ebb3f7/transformed/emoji2-1.4.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.core:core:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/cab264a2f0371ed591aec8358f684357/transformed/core-1.16.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/cab264a2f0371ed591aec8358f684357/transformed/core-1.16.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/82285ffb7aa653b5da0cb609798e0ac5/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/82285ffb7aa653b5da0cb609798e0ac5/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/dazai/.gradle/caches/8.13/transforms/43ede470b6c5728f76f3c5119138e3cf/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/dazai/.gradle/caches/8.13/transforms/43ede470b6c5728f76f3c5119138e3cf/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/dazai/.gradle/caches/8.13/transforms/fbf73e8971d96fbc7e140e3a1f4c52a4/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/dazai/.gradle/caches/8.13/transforms/fbf73e8971d96fbc7e140e3a1f4c52a4/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+	android:extractNativeLibs
+		INJECTED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/cab264a2f0371ed591aec8358f684357/transformed/core-1.16.0/AndroidManifest.xml:28:18-86
+	android:supportsRtl
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:56:9-35
+	android:label
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:54:9-41
+	android:roundIcon
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:55:9-48
+	android:icon
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:53:9-43
+	android:allowBackup
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:52:9-35
+	android:theme
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:57:9-51
+	android:usesCleartextTraffic
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:58:9-45
+activity#com.agenteia.assistant.MainActivity
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:60:9-73:20
+	android:launchMode
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:63:13-43
+	android:windowSoftInputMode
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:64:13-55
+	android:exported
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:62:13-36
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:61:13-41
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:65:13-68:29
+intent-filter#action:name:android.intent.action.ASSIST+category:name:android.intent.category.DEFAULT
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:69:13-72:29
+action#android.intent.action.ASSIST
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:70:17-71
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:70:25-68
+category#android.intent.category.DEFAULT
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:71:17-76
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:71:27-73
+service#com.agenteia.assistant.overlay.CapriOverlayService
+ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:75:9-79:58
+	android:enabled
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:77:13-35
+	android:exported
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:78:13-37
+	android:foregroundServiceType
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:79:13-55
+	android:name
+		ADDED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml:76:13-56
+uses-sdk
+INJECTED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml
+INJECTED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml
+MERGED from [androidx.activity:activity:1.10.1] /home/dazai/.gradle/caches/8.13/transforms/7cec81fdfd6c7344e886d492dff0f4fc/transformed/activity-1.10.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.10.1] /home/dazai/.gradle/caches/8.13/transforms/7cec81fdfd6c7344e886d492dff0f4fc/transformed/activity-1.10.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /home/dazai/.gradle/caches/8.13/transforms/109e6714447c87e3251667ccc2b9cf8a/transformed/savedstate-ktx-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /home/dazai/.gradle/caches/8.13/transforms/109e6714447c87e3251667ccc2b9cf8a/transformed/savedstate-ktx-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] /home/dazai/.gradle/caches/8.13/transforms/22aae68c5c5c0c4ef912459bd98ab91d/transformed/savedstate-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] /home/dazai/.gradle/caches/8.13/transforms/22aae68c5c5c0c4ef912459bd98ab91d/transformed/savedstate-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material3:material3-android:1.3.2] /home/dazai/.gradle/caches/8.13/transforms/4d6549d50b22d17deae237e1c88871f7/transformed/material3-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material3:material3-android:1.3.2] /home/dazai/.gradle/caches/8.13/transforms/4d6549d50b22d17deae237e1c88871f7/transformed/material3-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/1f6500e714690fc6001ae556702d7415/transformed/animation-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/1f6500e714690fc6001ae556702d7415/transformed/animation-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/24ea969d06771a34b868e103026d9ad6/transformed/material-ripple/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/24ea969d06771a34b868e103026d9ad6/transformed/material-ripple/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/02e05172beb2ee5161727b913eed65f8/transformed/animation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/02e05172beb2ee5161727b913eed65f8/transformed/animation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/eeb2f8766bc85733511a36ba10dc5492/transformed/foundation-layout-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/eeb2f8766bc85733511a36ba10dc5492/transformed/foundation-layout-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/69f5ef802147556e223e3c3d88ce77c5/transformed/foundation-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/69f5ef802147556e223e3c3d88ce77c5/transformed/foundation-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/c1b5f37d08b98c3a620f0f19f0885940/transformed/ui-unit-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/c1b5f37d08b98c3a620f0f19f0885940/transformed/ui-unit-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/404138272480faf5dfc28a8634aa4044/transformed/ui-geometry/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/404138272480faf5dfc28a8634aa4044/transformed/ui-geometry/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/10d8d486b6f72996c5bf287d0b2dc00b/transformed/ui-util-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/10d8d486b6f72996c5bf287d0b2dc00b/transformed/ui-util-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/2c3a644c850f8f58fdaeea28f42d0acb/transformed/ui-text-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/2c3a644c850f8f58fdaeea28f42d0acb/transformed/ui-text-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/c6456c6e0aa2cae5f2121ed71bd109bc/transformed/ui-tooling-preview/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/c6456c6e0aa2cae5f2121ed71bd109bc/transformed/ui-tooling-preview/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/b5c3e231dccd197fff8979dd6f51fb35/transformed/ui-graphics-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/b5c3e231dccd197fff8979dd6f51fb35/transformed/ui-graphics-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.autofill:autofill:1.0.0] /home/dazai/.gradle/caches/8.13/transforms/04eb820fe379d34b37d11675ab4b9dbd/transformed/autofill-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.autofill:autofill:1.0.0] /home/dazai/.gradle/caches/8.13/transforms/04eb820fe379d34b37d11675ab4b9dbd/transformed/autofill-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.graphics:graphics-path:1.0.1] /home/dazai/.gradle/caches/8.13/transforms/e3962b8eadc55ce5c0bdb60d2a644ce9/transformed/graphics-path-1.0.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-path:1.0.1] /home/dazai/.gradle/caches/8.13/transforms/e3962b8eadc55ce5c0bdb60d2a644ce9/transformed/graphics-path-1.0.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/fab38e541342bb90cca1ac24f5ebb3f7/transformed/emoji2-1.4.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/fab38e541342bb90cca1ac24f5ebb3f7/transformed/emoji2-1.4.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.core:core:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/cab264a2f0371ed591aec8358f684357/transformed/core-1.16.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/cab264a2f0371ed591aec8358f684357/transformed/core-1.16.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/82285ffb7aa653b5da0cb609798e0ac5/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/82285ffb7aa653b5da0cb609798e0ac5/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/b00de5a1e0b86c1533c95cb705173ee1/transformed/lifecycle-runtime-compose-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/b00de5a1e0b86c1533c95cb705173ee1/transformed/lifecycle-runtime-compose-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/0bf9173c4c9bc41f98fe13f9be6a0eb8/transformed/lifecycle-livedata-core-2.8.7/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/0bf9173c4c9bc41f98fe13f9be6a0eb8/transformed/lifecycle-livedata-core-2.8.7/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/f6349bcdf422556bc5cdb271f420d1cd/transformed/lifecycle-runtime-ktx-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/f6349bcdf422556bc5cdb271f420d1cd/transformed/lifecycle-runtime-ktx-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/1dafbc19c02e240ab136fa01fa64bb82/transformed/lifecycle-runtime-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/1dafbc19c02e240ab136fa01fa64bb82/transformed/lifecycle-runtime-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/b6ee048ae661d7fd5fc5edcfaeafc8a2/transformed/lifecycle-viewmodel-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/b6ee048ae661d7fd5fc5edcfaeafc8a2/transformed/lifecycle-viewmodel-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/5658329125dfd3f3a8a8a2e2f25707f1/transformed/lifecycle-viewmodel-savedstate-2.8.7/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/5658329125dfd3f3a8a8a2e2f25707f1/transformed/lifecycle-viewmodel-savedstate-2.8.7/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/80140230cd72275cb975b62d49895988/transformed/lifecycle-viewmodel-ktx-2.8.7/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/80140230cd72275cb975b62d49895988/transformed/lifecycle-viewmodel-ktx-2.8.7/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/1bc5f19f02fe9663886eb9bfaddb56ce/transformed/lifecycle-viewmodel-compose-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/1bc5f19f02fe9663886eb9bfaddb56ce/transformed/lifecycle-viewmodel-compose-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.8] /home/dazai/.gradle/caches/8.13/transforms/b9c3a9495831f31e69c34eaf775974c8/transformed/material-icons-extended-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.8] /home/dazai/.gradle/caches/8.13/transforms/b9c3a9495831f31e69c34eaf775974c8/transformed/material-icons-extended-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.8] /home/dazai/.gradle/caches/8.13/transforms/68f3846756baeb18ab36694d70f4df72/transformed/material-icons-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.8] /home/dazai/.gradle/caches/8.13/transforms/68f3846756baeb18ab36694d70f4df72/transformed/material-icons-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/9e0b290df347fbdb78e83bd721ab27a1/transformed/ui-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/9e0b290df347fbdb78e83bd721ab27a1/transformed/ui-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.10.1] /home/dazai/.gradle/caches/8.13/transforms/8ce866a42e4c13164f7378892a1bae3a/transformed/activity-ktx-1.10.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.10.1] /home/dazai/.gradle/caches/8.13/transforms/8ce866a42e4c13164f7378892a1bae3a/transformed/activity-ktx-1.10.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-compose:1.10.1] /home/dazai/.gradle/caches/8.13/transforms/85dfc877856591e24362e9cb03be7e6b/transformed/activity-compose-1.10.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-compose:1.10.1] /home/dazai/.gradle/caches/8.13/transforms/85dfc877856591e24362e9cb03be7e6b/transformed/activity-compose-1.10.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/dazai/.gradle/caches/8.13/transforms/a46b45956efc04ef772c22b82dbf8e1b/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/dazai/.gradle/caches/8.13/transforms/a46b45956efc04ef772c22b82dbf8e1b/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.core:core-ktx:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/364212b57c14ad1d1ffc063b7d64e8d5/transformed/core-ktx-1.16.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/364212b57c14ad1d1ffc063b7d64e8d5/transformed/core-ktx-1.16.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/66b35b0e89bd05fe9f5159c884cea259/transformed/runtime-saveable-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/66b35b0e89bd05fe9f5159c884cea259/transformed/runtime-saveable-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/9bb7c4ab5119aaf934288a7490d0cd28/transformed/runtime-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.8.0] /home/dazai/.gradle/caches/8.13/transforms/9bb7c4ab5119aaf934288a7490d0cd28/transformed/runtime-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /home/dazai/.gradle/caches/8.13/transforms/3395f62f04186d3ede679295020966be/transformed/annotation-experimental-1.4.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /home/dazai/.gradle/caches/8.13/transforms/3395f62f04186d3ede679295020966be/transformed/annotation-experimental-1.4.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] /home/dazai/.gradle/caches/8.13/transforms/b6c08e21765d4857f7f056c212979f4b/transformed/core-viewtree-1.0.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] /home/dazai/.gradle/caches/8.13/transforms/b6c08e21765d4857f7f056c212979f4b/transformed/core-viewtree-1.0.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/dazai/.gradle/caches/8.13/transforms/43ede470b6c5728f76f3c5119138e3cf/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/dazai/.gradle/caches/8.13/transforms/43ede470b6c5728f76f3c5119138e3cf/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/dazai/.gradle/caches/8.13/transforms/6cc07774d9aaa9ac0f9270f76ad1d894/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/dazai/.gradle/caches/8.13/transforms/6cc07774d9aaa9ac0f9270f76ad1d894/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/dazai/.gradle/caches/8.13/transforms/fbf73e8971d96fbc7e140e3a1f4c52a4/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/dazai/.gradle/caches/8.13/transforms/fbf73e8971d96fbc7e140e3a1f4c52a4/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.2.0] /home/dazai/.gradle/caches/8.13/transforms/5c3e8ba51954fd74efa9df4394d4f67c/transformed/tracing-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing:1.2.0] /home/dazai/.gradle/caches/8.13/transforms/5c3e8ba51954fd74efa9df4394d4f67c/transformed/tracing-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/dazai/.gradle/caches/8.13/transforms/ad896f957a0b1e9b697f217d799a2d23/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/dazai/.gradle/caches/8.13/transforms/ad896f957a0b1e9b697f217d799a2d23/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [com.alphacephei:vosk-android:0.3.75] /home/dazai/.gradle/caches/8.13/transforms/5f9691d69a7d918316ccca4957a84772/transformed/vosk-android-0.3.75/AndroidManifest.xml:5:5-44
+MERGED from [com.alphacephei:vosk-android:0.3.75] /home/dazai/.gradle/caches/8.13/transforms/5f9691d69a7d918316ccca4957a84772/transformed/vosk-android-0.3.75/AndroidManifest.xml:5:5-44
+MERGED from [net.java.dev.jna:jna:5.18.1] /home/dazai/.gradle/caches/8.13/transforms/53364bd76df9232d15c0b3608419f3c5/transformed/jna-5.18.1/AndroidManifest.xml:7:5-47
+MERGED from [net.java.dev.jna:jna:5.18.1] /home/dazai/.gradle/caches/8.13/transforms/53364bd76df9232d15c0b3608419f3c5/transformed/jna-5.18.1/AndroidManifest.xml:7:5-47
+	android:targetSdkVersion
+		INJECTED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml
+		MERGED from /home/dazai/agente_ia/app/src/main/AndroidManifest.xml
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.emoji2:emoji2:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/fab38e541342bb90cca1ac24f5ebb3f7/transformed/emoji2-1.4.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/82285ffb7aa653b5da0cb609798e0ac5/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/82285ffb7aa653b5da0cb609798e0ac5/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/dazai/.gradle/caches/8.13/transforms/fbf73e8971d96fbc7e140e3a1f4c52a4/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/dazai/.gradle/caches/8.13/transforms/fbf73e8971d96fbc7e140e3a1f4c52a4/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.emoji2:emoji2:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/fab38e541342bb90cca1ac24f5ebb3f7/transformed/emoji2-1.4.0/AndroidManifest.xml:28:13-31
+	android:authorities
+		ADDED from [androidx.emoji2:emoji2:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/fab38e541342bb90cca1ac24f5ebb3f7/transformed/emoji2-1.4.0/AndroidManifest.xml:26:13-68
+	android:exported
+		ADDED from [androidx.emoji2:emoji2:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/fab38e541342bb90cca1ac24f5ebb3f7/transformed/emoji2-1.4.0/AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/fab38e541342bb90cca1ac24f5ebb3f7/transformed/emoji2-1.4.0/AndroidManifest.xml:25:13-67
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/fab38e541342bb90cca1ac24f5ebb3f7/transformed/emoji2-1.4.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/fab38e541342bb90cca1ac24f5ebb3f7/transformed/emoji2-1.4.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/fab38e541342bb90cca1ac24f5ebb3f7/transformed/emoji2-1.4.0/AndroidManifest.xml:30:17-75
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/cab264a2f0371ed591aec8358f684357/transformed/core-1.16.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/cab264a2f0371ed591aec8358f684357/transformed/core-1.16.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/cab264a2f0371ed591aec8358f684357/transformed/core-1.16.0/AndroidManifest.xml:23:9-81
+permission#com.agenteia.assistant.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/cab264a2f0371ed591aec8358f684357/transformed/core-1.16.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/cab264a2f0371ed591aec8358f684357/transformed/core-1.16.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/cab264a2f0371ed591aec8358f684357/transformed/core-1.16.0/AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/cab264a2f0371ed591aec8358f684357/transformed/core-1.16.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/cab264a2f0371ed591aec8358f684357/transformed/core-1.16.0/AndroidManifest.xml:26:22-94
+uses-permission#com.agenteia.assistant.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/cab264a2f0371ed591aec8358f684357/transformed/core-1.16.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.16.0] /home/dazai/.gradle/caches/8.13/transforms/cab264a2f0371ed591aec8358f684357/transformed/core-1.16.0/AndroidManifest.xml:26:22-94
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/82285ffb7aa653b5da0cb609798e0ac5/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/82285ffb7aa653b5da0cb609798e0ac5/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/dazai/.gradle/caches/8.13/transforms/82285ffb7aa653b5da0cb609798e0ac5/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:30:17-78
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/dazai/.gradle/caches/8.13/transforms/ab728a9774a8b038fada6ece01bb10a1/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
